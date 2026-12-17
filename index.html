@@ -6,9 +6,9 @@
     <title>Méleo Delivery | Lanches Frios e Sucos Naturais</title>
     <style>
         :root {
-            --primary: #e65100; /* Laranja vibrante que dá fome */
+            --primary: #e65100;
             --primary-dark: #bf360c;
-            --secondary: #2e7d32; /* Verde frescor dos sucos */
+            --secondary: #2e7d32;
             --bg: #f8f9fa;
             --card-bg: #ffffff;
             --text: #212529;
@@ -28,7 +28,6 @@
             padding-bottom: 90px;
         }
 
-        /* Cabeçalho */
         header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
@@ -51,7 +50,6 @@
             margin-bottom: 20px;
         }
 
-        /* Links dos Apps Parceiros */
         .apps-container {
             display: flex;
             justify-content: center;
@@ -76,7 +74,6 @@
             background: rgba(255, 255, 255, 0.3);
         }
 
-        /* Container Principal */
         .container {
             max-width: 800px;
             margin: 0 auto;
@@ -94,7 +91,6 @@
             padding-bottom: 8px;
         }
 
-        /* Grid de Produtos */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -166,7 +162,6 @@
             background: var(--primary-dark);
         }
 
-        /* Barra Inferior do Carrinho */
         .cart-bar {
             position: fixed;
             bottom: 0;
@@ -189,7 +184,6 @@
             transform: translateY(0);
         }
 
-        /* Modal do Carrinho */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -277,7 +271,7 @@
 
         .checkout-btn {
             width: 100%;
-            background: #25D366; /* Cor oficial WhatsApp */
+            background: #25D366;
             color: white;
             border: none;
             padding: 14px;
@@ -299,7 +293,6 @@
         <h1>🥪 Méleo Delivery</h1>
         <p>Lanches frios fresquinhos e sucos naturais feitos na hora!</p>
         
-        <!-- Botões para os Apps -->
         <div class="apps-container">
             <a href="#cardapio" class="app-btn">🔥 Pedir Direto (Sem Taxa)</a>
             <a href="LINK_DO_IFOOD_AQUI" target="_blank" class="app-btn">iFood</a>
@@ -309,16 +302,13 @@
     </header>
 
     <div class="container" id="cardapio">
-        <!-- Seção Lanches -->
         <h2 class="section-title">🥖 Lanches Frios & Naturais</h2>
         <div class="products-grid" id="lanches-list"></div>
 
-        <!-- Seção Sucos -->
         <h2 class="section-title">🥤 Sucos Naturais (500ml)</h2>
         <div class="products-grid" id="sucos-list"></div>
     </div>
 
-    <!-- Barra Flutuante do Carrinho -->
     <div class="cart-bar" id="cart-bar" onclick="openModal()">
         <div>
             <strong id="cart-count">0 itens</strong> no pedido
@@ -328,7 +318,6 @@
         </div>
     </div>
 
-    <!-- Modal de Finalização -->
     <div class="modal-overlay" id="cart-modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -353,3 +342,13 @@
             </div>
 
             <div class="form-group">
+                <label>Forma de Pagamento</label>
+                <select id="payment-method">
+                    <option value="PIX">PIX</option>
+                    <option value="Cartão (Maquininha)">Cartão (Levar maquininha)</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+            </div>
+
+            <button class="checkout-btn" onclick="sendWhatsApp()">
+                📲 Enviar Pedido no WhatsApp
