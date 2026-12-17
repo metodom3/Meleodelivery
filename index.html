@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Méleo Delivery | Lanches Frios e Sucos Naturais</title>
+    <style>
+        :root {
+            --primary: #e65100; /* Laranja vibrante que dá fome */
+            --primary-dark: #bf360c;
+            --secondary: #2e7d32; /* Verde frescor dos sucos */
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #212529;
+            --text-muted: #6c757d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 90px;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* Links dos Apps Parceiros */
+        .apps-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            text-decoration: none;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .app-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin: 20px 0 15px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 8px;
+        }
+
+        /* Grid de Produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #f1f3f5;
+        }
+
+        .product-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+
+        .tag-lanche { background: #fff3e0; color: #e65100; }
+        .tag-suco { background: #e8f5e9; color: #2e7d32; }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Barra Inferior do Carrinho */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 100;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .cart-bar.visible {
+            transform: translateY(0);
+        }
+
+        /* Modal do Carrinho */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 200;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 24px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #f8f9fa;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-top: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #25D366; /* Cor oficial WhatsApp */
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🥪 Méleo Delivery</h1>
+        <p>Lanches frios fresquinhos e sucos naturais feitos na hora!</p>
+        
+        <!-- Botões para os Apps -->
+        <div class="apps-container">
+            <a href="#cardapio" class="app-btn">🔥 Pedir Direto (Sem Taxa)</a>
+            <a href="LINK_DO_IFOOD_AQUI" target="_blank" class="app-btn">iFood</a>
+            <a href="LINK_DO_KEETA_AQUI" target="_blank" class="app-btn">Keeta</a>
+            <a href="LINK_DO_AIQFOME_AQUI" target="_blank" class="app-btn">aiqfome</a>
+        </div>
+    </header>
+
+    <div class="container" id="cardapio">
+        <!-- Seção Lanches -->
+        <h2 class="section-title">🥖 Lanches Frios & Naturais</h2>
+        <div class="products-grid" id="lanches-list"></div>
+
+        <!-- Seção Sucos -->
+        <h2 class="section-title">🥤 Sucos Naturais (500ml)</h2>
+        <div class="products-grid" id="sucos-list"></div>
+    </div>
+
+    <!-- Barra Flutuante do Carrinho -->
+    <div class="cart-bar" id="cart-bar" onclick="openModal()">
+        <div>
+            <strong id="cart-count">0 itens</strong> no pedido
+        </div>
+        <div>
+            <strong>Ver Carrinho (<span id="cart-total">R$ 0,00</span>) ➔</strong>
+        </div>
+    </div>
+
+    <!-- Modal de Finalização -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seu Pedido</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+
+            <div id="cart-items-container"></div>
+
+            <div style="margin-top: 15px; text-align: right; font-size: 1.2rem;">
+                Total: <strong id="modal-total" style="color: var(--secondary);">R$ 0,00</strong>
+            </div>
+
+            <div class="form-group">
+                <label>Seu Nome *</label>
+                <input type="text" id="client-name" placeholder="Ex: João Silva">
+            </div>
+
+            <div class="form-group">
+                <label>Endereço de Entrega (ou Retirada) *</label>
+                <input type="text" id="client-address" placeholder="Rua, número, bairro...">
+            </div>
+
+            <div class="form-group">
